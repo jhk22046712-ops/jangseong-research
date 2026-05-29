@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>포항장성고등학교 연구부</title>
+    <style>
+        :root { 
+            --edu-bg: #f8f9fa; 
+            --edu-text: #343a40;
+            --edu-border: #dee2e6;
+            --edu-primary: #2b5e3e;
+            --edu-accent: #5db075;
+            --board-bg: #ffffff;
+        }
+        body { font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; margin: 0; background-color: var(--edu-bg); color: var(--edu-text); }
+        header { background: linear-gradient(135deg, #eef7f0 0%, #ffffff 50%, #e1f0e5 100%); padding: 50px 20px; text-align: center; border-bottom: 4px solid #c3e6cb; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        .header-subtitle { color: var(--edu-accent); font-size: 13px; font-weight: 800; letter-spacing: 5px; margin-bottom: 12px; }
+        header h1 { margin: 0; color: var(--edu-primary); font-size: 38px; font-weight: 900; letter-spacing: -1px; display: inline-block; position: relative; }
+        header h1 span { color: var(--edu-accent); }
+        header h1::after { content: ''; display: block; width: 40%; height: 4px; background: var(--edu-accent); margin: 15px auto 0; border-radius: 2px; opacity: 0.8; }
+        header p { margin: 20px 0 0 0; color: #5c6b7a; font-size: 15px; font-weight: 600; letter-spacing: 1px; }
+        nav { background-color: white; border-bottom: 1px solid var(--edu-border); position: sticky; top: 0; z-index: 100; padding: 12px 0; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+        ul.menu { list-style: none; margin: 0; padding: 0 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+        ul.menu > li { position: relative; }
+        ul.menu > li > a { display: block; padding: 12px 18px; text-decoration: none; font-weight: bold; transition: 0.2s; font-size: 15px; border-radius: 8px; border: 1px solid transparent; }
+        .menu-item-1 > a { background-color: #e6f2ff; color: #0056b3; border-color: #cce5ff; }
+        .menu-item-1 > a:hover { background-color: #cce5ff; }
+        .menu-item-2 > a { background-color: #e8f5e9; color: #2e7d32; border-color: #c8e6c9; }
+        .menu-item-2 > a:hover { background-color: #c8e6c9; }
+        .menu-item-3 > a { background-color: #fff3e0; color: #e65100; border-color: #ffe0b2; }
+        .menu-item-3 > a:hover { background-color: #ffe0b2; }
+        .menu-item-4 > a { background-color: #f3e5f5; color: #6a1b9a; border-color: #e1bee7; }
+        .menu-item-4 > a:hover { background-color: #e1bee7; }
+        .menu-item-5 > a { background-color: #e0f7fa; color: #006064; border-color: #b2ebf2; }
+        .menu-item-5 > a:hover { background-color: #b2ebf2; }
+        .menu-item-6 > a { background-color: #fbe9e7; color: #d84315; border-color: #ffccbc; }
+        .menu-item-6 > a:hover { background-color: #ffccbc; }
+        ul.submenu { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background-color: white; list-style: none; padding: 10px 0; box-shadow: 0 8px 24px rgba(0,0,0,0.12); min-width: 240px; border-radius: 8px; border: 1px solid var(--edu-border); z-index: 1000; }
+        ul.submenu::before { content: ''; position: absolute; top: -15px; left: 0; width: 100%; height: 15px; background-color: transparent; }
+        ul.menu > li:hover ul.submenu { display: block; }
+        ul.submenu li a { display: block; padding: 15px 20px; color: #495057; text-decoration: none; font-size: 15px; font-weight: 600; text-align: center; border-bottom: 1px solid #f1f3f5; transition: all 0.2s; }
+        ul.submenu li:last-child a { border-bottom: none; }
+        ul.submenu li a:hover { background-color: #eef7f0; color: var(--edu-primary); font-weight: bold; }
+        .container { max-width: 1200px; margin: 30px auto; padding: 20px; box-sizing: border-box; }
+        .page-section { display: none; background: var(--board-bg); padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); border: 1px solid var(--edu-border); }
+        .page-section.active { display: block; }
+        .calendar-ctrl { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .calendar-ctrl h2 { color: var(--edu-primary); margin: 0; font-size: 1.3rem; }
+        .btn { padding: 8px 16px; border: 1px solid #ced4da; background-color: #f8f9fa; color: #495057; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.9rem; transition: 0.2s; }
+        .btn:hover { background-color: #e9ecef; color: var(--edu-primary); border-color: #adb5bd; }
+        .btn-primary { background-color: var(--edu-accent); color: white; border-color: var(--edu-accent); }
+        .btn-primary:hover { background-color: #4cae4c; color: white; border-color: #4cae4c; }
+        .btn-danger { background-color: #dc3545; color: white; border-color: #dc3545; font-size: 0.8rem; padding: 4px 10px; }
+        .btn-danger:hover { background-color: #c82333; color: white; }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; background-color: var(--edu-border); border: 1px solid var(--edu-border); border-radius: 8px; overflow: hidden; }
+        .day-label { text-align: center; font-weight: bold; padding: 12px 5px; background: #eef7f0; font-size: 0.95rem; color: #495057; }
+        .day { background: #fff; min-height: 110px; padding: 8px; cursor: pointer; transition: 0.2s; box-sizing: border-box; }
+        .day:hover { background: #f8f9fa; }
+        .date-num { font-weight: bold; margin-bottom: 5px; display: block; font-size: 0.95rem; color: #868e96; }
+        .sun { color: #fa5252; }
+        .sat { color: #228be6; }
+        .event-item { background: #e1f0e5; padding: 4px 6px; border-radius: 4px; font-size: 11.5px; margin-top: 4px; border-left: 3px solid var(--edu-accent); color: var(--edu-primary); word-break: break-all; font-weight: 600; }
+        .board-header { border-bottom: 2px solid var(--edu-primary); padding-bottom: 15px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .board-header h2 { font-size: 1.3rem; margin: 0; color: var(--edu-primary); }
+        .board-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+        .board-table th { background: #eef7f0; padding: 12px; border-bottom: 1px solid #ced4da; color: #495057; }
+        .board-table td { padding: 12px; border-bottom: 1px solid #e9ecef; text-align: center; color: #495057; vertical-align: middle; }
+        .board-table td.title { text-align: left; cursor: pointer; color: var(--edu-primary); font-weight: 500; }
+        .board-table td.title:hover { color: var(--edu-accent); text-decoration: underline; }
+        .write-form { display: none; background: #f8f9fa; padding: 20px; border-radius: 8px; margin-top: 20px; border: 1px solid var(--edu-border); margin-bottom: 20px; }
+        .write-form input[type="text"], .write-form textarea { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #ced4da; border-radius: 6px; box-sizing: border-box; font-family: inherit; font-size: 0.95rem; }
+        .write-form textarea { height: 120px; resize: vertical; }
+        .write-form input:focus, .write-form textarea:focus { outline: none; border-color: var(--edu-accent); box-shadow: 0 0 0 2px rgba(93,176,117,0.2); }
+        .file-input-label { display: inline-block; padding: 8px 14px; background: #e9ecef; border: 1px solid #ced4da; border-radius: 6px; cursor: pointer; font-size: 0.9rem; margin-bottom: 12px; }
+        .file-input-label:hover { background: #dee2e6; }
+        #post-file { display: none; }
+        #file-name-display { font-size: 0.85rem; color: #868e96; margin-left: 8px; }
+        .loading { text-align: center; padding: 30px; color: #868e96; }
+        .spinner { display: inline-block; width: 20px; height: 20px; border: 3px solid #dee2e6; border-top-color: var(--edu-accent); border-radius: 50%; animation: spin 0.8s linear infinite; margin-right: 8px; vertical-align: middle; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* 게시글 상세보기 모달 */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; justify-content: center; align-items: center; }
+        .modal-overlay.active { display: flex; }
+        .modal { background: white; border-radius: 12px; padding: 30px; max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        .modal h3 { color: var(--edu-primary); margin-top: 0; font-size: 1.2rem; border-bottom: 2px solid #eef7f0; padding-bottom: 12px; }
+        .modal .content { white-space: pre-wrap; color: #495057; line-height: 1.7; margin-bottom: 20px; }
+        .modal .file-link { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; background: #eef7f0; border: 1px solid #c8e6c9; border-radius: 8px; color: var(--edu-primary); text-decoration: none; font-weight: 700; font-size: 0.9rem; transition: 0.2s; }
+        .modal .file-link:hover { background: #c8e6c9; }
+        .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+        @media (max-width: 768px) {
+            header { padding: 30px 15px; }
+            header h1 { font-size: 26px; }
+            ul.menu { gap: 6px; }
+            ul.menu > li > a { padding: 10px 12px; font-size: 13px; }
+            .day { min-height: 85px; padding: 5px; }
+            .event-item { font-size: 10px; padding: 2px 4px; }
+            .board-table th:nth-child(1), .board-table td:nth-child(1),
+            .board-table th:nth-child(4), .board-table td:nth-child(4) { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-subtitle">POHANG JANGSEONG HIGH SCHOOL</div>
+    <h1>포항장성고등학교 <span>연구부</span></h1>
+    <p>학사일정 및 업무지원 시스템</p>
+</header>
+
+<nav>
+    <ul class="menu">
+        <li class="menu-item-1"><a href="#" onclick="showPage('calendar'); return false;">메인(일정)</a></li>
+        <li class="menu-item-2"><a href="#">학생내신평가</a>
+            <ul class="submenu">
+                <li><a href="#" onclick="showBoard('매뉴얼'); return false;">매뉴얼</a></li>
+                <li><a href="#" onclick="showBoard('평가계획'); return false;">평가계획</a></li>
+                <li><a href="#" onclick="showBoard('정기/수행'); return false;">정기/수행</a></li>
+                <li><a href="#" onclick="showBoard('학업성적규정/협의'); return false;">학업성적규정/협의</a></li>
+            </ul>
+        </li>
+        <li class="menu-item-3"><a href="#" onclick="showBoard('전국연합 및 수능 모의평가'); return false;">전국연합/수능</a></li>
+        <li class="menu-item-4"><a href="#" onclick="showBoard('원격수업'); return false;">원격수업</a></li>
+        <li class="menu-item-5"><a href="#">교직원능력향상</a>
+            <ul class="submenu">
+                <li><a href="#" onclick="showBoard('교직원연수'); return false;">교직원연수</a></li>
+                <li><a href="#" onclick="showBoard('자율장학'); return false;">자율장학</a></li>
+            </ul>
+        </li>
+        <li class="menu-item-6"><a href="#" onclick="showBoard('교육실습생지도'); return false;">교육실습생지도</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <section id="calendar-page" class="page-section active">
+        <div class="calendar-ctrl">
+            <button class="btn" onclick="changeMonth(-1)">이전 달</button>
+            <h2 id="calendar-title">달력 로딩중...</h2>
+            <button class="btn" onclick="changeMonth(1)">다음 달</button>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+    </section>
+
+    <section id="board-page" class="page-section">
+        <div class="board-header">
+            <h2 id="board-title">게시판</h2>
+            <button class="btn btn-primary" onclick="toggleWriteForm()">✏️ 글쓰기</button>
+        </div>
+
+        <div id="write-form" class="write-form">
+            <input type="text" id="post-title" placeholder="제목을 입력하세요">
+            <textarea id="post-content" placeholder="공지 내용을 입력하세요"></textarea>
+            <div>
+                <label class="file-input-label" for="post-file">📎 파일 첨부</label>
+                <input type="file" id="post-file" onchange="updateFileName()">
+                <span id="file-name-display">선택된 파일 없음</span>
+            </div>
+            <div style="text-align: right; margin-top: 8px;">
+                <button class="btn" onclick="toggleWriteForm()">취소</button>
+                <button class="btn btn-primary" onclick="savePost()" id="save-btn">등록</button>
+            </div>
+        </div>
+
+        <div id="board-loading" class="loading" style="display:none;">
+            <span class="spinner"></span> 불러오는 중...
+        </div>
+
+        <table class="board-table">
+            <thead>
+                <tr>
+                    <th width="8%">번호</th>
+                    <th>제목</th>
+                    <th width="18%">첨부파일</th>
+                    <th width="18%">날짜</th>
+                    <th width="8%">삭제</th>
+                </tr>
+            </thead>
+            <tbody id="board-list"></tbody>
+        </table>
+    </section>
+</div>
+
+<!-- 게시글 상세 모달 -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+    <div class="modal">
+        <h3 id="modal-title"></h3>
+        <div class="content" id="modal-content"></div>
+        <div id="modal-file"></div>
+        <div class="modal-footer">
+            <button class="btn" onclick="closeModalDirect()">닫기</button>
+        </div>
+    </div>
+</div>
+
+<!-- Firebase SDK -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyA09vVdRJ53ueWRzYkIZaogowNUpfqd_QQ",
+        authDomain: "jangseong-research.firebaseapp.com",
+        projectId: "jangseong-research",
+        storageBucket: "jangseong-research.firebasestorage.app",
+        messagingSenderId: "104175625644",
+        appId: "1:104175625644:web:2fc75e3e29ec58e5c1c609",
+        measurementId: "G-TY020P6GKW"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+
+    // ── 전역으로 노출 ──────────────────────────────────────
+    const realToday = new Date();
+    let currentYear = realToday.getFullYear();
+    let currentMonth = realToday.getMonth();
+    let currentCategory = '';
+    let isAuthenticated = false;
+
+    // ── 달력 ──────────────────────────────────────────────
+    async function renderCalendar() {
+        const grid = document.getElementById('calendar-grid');
+        const title = document.getElementById('calendar-title');
+        grid.innerHTML = '';
+        title.innerText = `${currentYear}년 ${currentMonth + 1}월`;
+
+        ['일','월','화','수','목','금','토'].forEach((d, i) => {
+            const div = document.createElement('div');
+            div.className = 'day-label' + (i===0?' sun':(i===6?' sat':''));
+            div.innerText = d;
+            grid.appendChild(div);
+        });
+
+        const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+        const lastDate = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+        // Firestore에서 해당 월 일정 로드
+        let eventsMap = {};
+        try {
+            const monthKey = `${currentYear}_${currentMonth}`;
+            const docRef = doc(db, 'calendars', monthKey);
+            const snap = await getDoc(docRef);
+            if (snap.exists()) eventsMap = snap.data();
+        } catch(e) {}
+
+        for (let i = 0; i < firstDay; i++) {
+            const div = document.createElement('div');
+            div.className = 'day';
+            div.style.background = "#f8f9fa";
+            div.style.cursor = "default";
+            grid.appendChild(div);
+        }
+
+        for (let i = 1; i <= lastDate; i++) {
+            const div = document.createElement('div');
+            div.className = 'day';
+            const dow = new Date(currentYear, currentMonth, i).getDay();
+            const dateClass = dow===0?'sun':dow===6?'sat':'';
+
+            if (currentYear===realToday.getFullYear() && currentMonth===realToday.getMonth() && i===realToday.getDate()) {
+                div.style.border = "2px solid var(--edu-accent)";
+                div.style.boxShadow = "inset 0 0 10px rgba(93,176,117,0.1)";
+            }
+
+            const saved = eventsMap[`d${i}`] || '';
+            div.innerHTML = `<span class="date-num ${dateClass}">${i}</span>`;
+            if (saved) div.innerHTML += `<div class="event-item">${saved}</div>`;
+
+            div.onclick = async () => {
+                const note = prompt(`${i}일의 학사일정을 입력하세요:`, saved);
+                if (note === null) return;
+                const monthKey = `${currentYear}_${currentMonth}`;
+                const docRef = doc(db, 'calendars', monthKey);
+                eventsMap[`d${i}`] = note;
+                if (note === '') delete eventsMap[`d${i}`];
+                await setDoc(docRef, eventsMap);
+                renderCalendar();
+            };
+            grid.appendChild(div);
+        }
+    }
+
+    window.changeMonth = function(diff) {
+        let nm = currentMonth + diff, ny = currentYear;
+        if (nm < 0) { nm = 11; ny--; }
+        if (nm > 11) { nm = 0; ny++; }
+        if (ny < 2026) { alert("2026년 1월 이전의 일정은 조회할 수 없습니다."); return; }
+        currentMonth = nm; currentYear = ny;
+        renderCalendar();
+    };
+
+    window.showPage = function(pageId) {
+        document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+        document.getElementById(pageId + '-page').classList.add('active');
+        if (pageId === 'calendar') renderCalendar();
+    };
+
+    // ── 게시판 ─────────────────────────────────────────────
+    window.showBoard = function(category) {
+        if (!isAuthenticated) {
+            const pass = prompt(`[${category}] 게시판입니다.\n내용을 확인하려면 암호를 입력하세요.`);
+            if (pass === 'j') {
+                isAuthenticated = true;
+                alert("인증되었습니다.");
+            } else {
+                alert("암호가 일치하지 않습니다.");
+                return;
+            }
+        }
+        currentCategory = category;
+        window.showPage('board');
+        document.getElementById('board-title').innerText = '📋 ' + category;
+        document.getElementById('write-form').style.display = 'none';
+        renderBoard();
+    };
+
+    window.toggleWriteForm = function() {
+        const form = document.getElementById('write-form');
+        form.style.display = (form.style.display === 'block') ? 'none' : 'block';
+    };
+
+    window.updateFileName = function() {
+        const file = document.getElementById('post-file').files[0];
+        document.getElementById('file-name-display').innerText = file ? file.name : '선택된 파일 없음';
+    };
+
+    window.savePost = async function() {
+        const title = document.getElementById('post-title').value.trim();
+        const content = document.getElementById('post-content').value.trim();
+        const file = document.getElementById('post-file').files[0];
+        if (!title) { alert('제목을 입력하세요!'); return; }
+
+        const btn = document.getElementById('save-btn');
+        btn.disabled = true;
+        btn.innerText = '업로드 중...';
+
+        try {
+            let fileURL = '', fileName = '-', filePath = '';
+            if (file) {
+                filePath = `boards/${currentCategory}/${Date.now()}_${file.name}`;
+                const storageRef = ref(storage, filePath);
+                await uploadBytes(storageRef, file);
+                fileURL = await getDownloadURL(storageRef);
+                fileName = file.name;
+            }
+
+            const d = new Date();
+            const dateStr = `${d.getFullYear()}-${(d.getMonth()+1).toString().padStart(2,'0')}-${d.getDate().toString().padStart(2,'0')}`;
+
+            await addDoc(collection(db, 'boards', currentCategory, 'posts'), {
+                title, content, fileName, fileURL, filePath, date: dateStr, createdAt: Date.now()
+            });
+
+            alert('게시글이 등록되었습니다.');
+            document.getElementById('post-title').value = '';
+            document.getElementById('post-content').value = '';
+            document.getElementById('post-file').value = '';
+            document.getElementById('file-name-display').innerText = '선택된 파일 없음';
+            window.toggleWriteForm();
+            renderBoard();
+        } catch(e) {
+            alert('오류가 발생했습니다: ' + e.message);
+        } finally {
+            btn.disabled = false;
+            btn.innerText = '등록';
+        }
+    };
+
+    async function renderBoard() {
+        const list = document.getElementById('board-list');
+        const loading = document.getElementById('board-loading');
+        list.innerHTML = '';
+        loading.style.display = 'block';
+
+        try {
+            const q = query(collection(db, 'boards', currentCategory, 'posts'), orderBy('createdAt', 'desc'));
+            const snap = await getDocs(q);
+            loading.style.display = 'none';
+
+            if (snap.empty) {
+                list.innerHTML = '<tr><td colspan="5" style="padding:20px; color:#868e96;">등록된 공지사항이 없습니다.</td></tr>';
+                return;
+            }
+
+            let idx = snap.size;
+            snap.forEach(docSnap => {
+                const p = docSnap.data();
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${idx--}</td>
+                    <td class="title" onclick="openModal('${escapeStr(p.title)}','${escapeStr(p.content)}','${escapeStr(p.fileName)}','${escapeStr(p.fileURL)}')">${p.title}</td>
+                    <td>${p.fileName !== '-' ? `<span style="color:var(--edu-accent)">📎 ${p.fileName}</span>` : '-'}</td>
+                    <td>${p.date}</td>
+                    <td><button class="btn btn-danger" onclick="deletePost('${docSnap.id}','${escapeStr(p.filePath)}')">삭제</button></td>
+                `;
+                list.appendChild(tr);
+            });
+        } catch(e) {
+            loading.style.display = 'none';
+            list.innerHTML = `<tr><td colspan="5" style="padding:20px; color:#dc3545;">불러오기 실패: ${e.message}</td></tr>`;
+        }
+    }
+
+    function escapeStr(s) {
+        return (s || '').replace(/'/g, "\\'").replace(/\n/g, '\\n');
+    }
+
+    window.deletePost = async function(postId, filePath) {
+        if (!confirm('정말 삭제하시겠습니까?')) return;
+        try {
+            await deleteDoc(doc(db, 'boards', currentCategory, 'posts', postId));
+            if (filePath) {
+                try { await deleteObject(ref(storage, filePath)); } catch(e) {}
+            }
+            renderBoard();
+        } catch(e) {
+            alert('삭제 실패: ' + e.message);
+        }
+    };
+
+    window.openModal = function(title, content, fileName, fileURL) {
+        document.getElementById('modal-title').innerText = title;
+        document.getElementById('modal-content').innerText = content.replace(/\\n/g, '\n');
+        const fileDiv = document.getElementById('modal-file');
+        if (fileName && fileName !== '-' && fileURL) {
+            fileDiv.innerHTML = `<a class="file-link" href="${fileURL}" target="_blank" download>📥 ${fileName} 다운로드</a>`;
+        } else {
+            fileDiv.innerHTML = '';
+        }
+        document.getElementById('modal-overlay').classList.add('active');
+    };
+
+    window.closeModal = function(e) {
+        if (e.target === document.getElementById('modal-overlay')) {
+            document.getElementById('modal-overlay').classList.remove('active');
+        }
+    };
+
+    window.closeModalDirect = function() {
+        document.getElementById('modal-overlay').classList.remove('active');
+    };
+
+    // 초기 달력 렌더링
+    renderCalendar();
+</script>
+</body>
+</html>
